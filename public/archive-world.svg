@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 900" fill="none">
+<defs>
+  <linearGradient id="sky" x1="900" y1="0" x2="900" y2="900" gradientUnits="userSpaceOnUse"><stop stop-color="#090c19"/><stop offset=".48" stop-color="#22233e"/><stop offset="1" stop-color="#090d17"/></linearGradient>
+  <radialGradient id="moon"><stop stop-color="#fff0ca"/><stop offset=".62" stop-color="#e7bb79"/><stop offset="1" stop-color="#9d6a4c"/></radialGradient>
+  <linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6d6170"/><stop offset=".5" stop-color="#282b3d"/><stop offset="1" stop-color="#121725"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0c7"/><stop offset=".5" stop-color="#dfad61"/><stop offset="1" stop-color="#81542f"/></linearGradient>
+  <linearGradient id="cape" x1="1130" y1="300" x2="1540" y2="850"><stop stop-color="#20263b"/><stop offset=".48" stop-color="#080d18"/><stop offset="1" stop-color="#03060c"/></linearGradient>
+  <radialGradient id="mist"><stop stop-color="#b29bd9" stop-opacity=".42"/><stop offset="1" stop-color="#7d78a9" stop-opacity="0"/></radialGradient>
+  <filter id="blur"><feGaussianBlur stdDeviation="32"/></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1800" height="900" fill="url(#sky)"/>
+<ellipse cx="1160" cy="335" rx="510" ry="330" fill="#71608d" opacity=".22" filter="url(#blur)"/>
+<path d="M0 360 120 230 210 300 345 190 460 315 580 220 690 335 820 210 960 335 1100 200 1240 340 1380 205 1510 335 1640 215 1800 340V900H0Z" fill="#151a31"/>
+<path d="M0 455 150 345 255 430 390 320 510 460 660 335 800 440 940 325 1080 460 1200 340 1360 455 1490 340 1650 470 1800 350V900H0Z" fill="#202039" opacity=".85"/>
+<path d="M0 610 220 475 380 560 545 445 720 580 910 450 1080 595 1260 470 1450 590 1630 465 1800 580V900H0Z" fill="#111827"/>
+<ellipse cx="1120" cy="650" rx="680" ry="155" fill="url(#mist)" opacity=".8"/>
+<circle cx="1160" cy="220" r="112" fill="url(#moon)" opacity=".95"/>
+<circle cx="1160" cy="220" r="154" stroke="#e8bb79" stroke-opacity=".38" stroke-width="2"/>
+<circle cx="1160" cy="220" r="184" stroke="#e8bb79" stroke-opacity=".16" stroke-width="2" stroke-dasharray="5 13"/>
+<path d="M1160 0V57M1010 69l28 28M1310 69l-28 28M943 218h45M1332 218h45" stroke="#e8bb79" stroke-opacity=".35" stroke-width="2"/>
+<!-- floating citadel -->
+<path d="M865 418 965 376 1020 343 1080 367 1160 326 1235 354 1325 325 1420 392 1395 455 1290 492 1190 507 1070 489 950 477Z" fill="#111826" stroke="#534c69" stroke-width="3"/>
+<path d="m940 390 12-95 22 0 7 78 25-118 27 0 13 117 38-142 33 0 17 141 27-102 25 0 19 122 27-67 23 7 16 91Z" fill="#161a2d" stroke="#9f8b7b" stroke-opacity=".6" stroke-width="2"/>
+<path d="m978 295 25-73 25 73M1083 259l36-104 37 104M1240 282l23-79 26 79" stroke="#d7a968" stroke-opacity=".8" stroke-width="3"/>
+<path d="M1160 155v-44M1118 174l42-42 42 42" stroke="url(#gold)" stroke-width="3" filter="url(#glow)"/>
+<path d="M886 417 1010 448 1165 455 1312 439 1409 398" stroke="#d5a96d" stroke-opacity=".35" stroke-width="2"/>
+<path d="M1007 462 1032 503 1140 528 1260 513 1371 455" stroke="#bca2c6" stroke-opacity=".28" stroke-width="4"/>
+<path d="M1060 476q-4 74-30 130m133-145q-7 80 10 137m105-145q12 70 54 109" stroke="#dbbd95" stroke-opacity=".25" stroke-width="3"/>
+<!-- arcane streams and distant city -->
+<path d="M925 492q-120 130-270 176m520-161q-35 100-3 170m155-195q125 108 220 145" stroke="#bd9bd9" stroke-opacity=".22" stroke-width="3" filter="url(#glow)"/>
+<path d="M700 650 740 590 775 650 812 565 846 650 900 585 930 680 992 623 1034 680" stroke="#a891c0" stroke-opacity=".25" stroke-width="2"/>
+<!-- foreground ruins -->
+<path d="M0 0h118v55H75v260H43V55H0Z" fill="url(#stone)" opacity=".9"/>
+<path d="M0 0h160v37H101v295H70V37H0Z" fill="#171b2a" stroke="#706273" stroke-opacity=".45" stroke-width="4"/>
+<path d="M0 338q88-92 177 0v62q-87-71-177 0Z" fill="#111725" stroke="#776677" stroke-opacity=".7" stroke-width="5"/>
+<path d="M0 0v900M34 0v340M103 0v300" stroke="#9a7a62" stroke-opacity=".3" stroke-width="5"/>
+<path d="M1640 0h160v370h-35V55h-80v280h-32V55h-13Z" fill="#161b2b" stroke="#746579" stroke-opacity=".4" stroke-width="4"/>
+<path d="M1618 375q90-92 182 0v58q-90-72-182 0Z" fill="#101625" stroke="#796a7a" stroke-opacity=".6" stroke-width="5"/>
+<path d="M0 760q190-140 370 18v122H0Zm1800-10q-160-150-355 5v145h355Z" fill="#090e17"/>
+<path d="M0 828q160-116 320 0M1800 825q-170-125-350 0" stroke="#8b7285" stroke-opacity=".3" stroke-width="5"/>
+<!-- banners -->
+<path d="M86 100v280l46-32 42 32V100" fill="#0a0e19" stroke="url(#gold)" stroke-opacity=".7" stroke-width="3"/>
+<path d="M108 164h42M129 142v76M105 202l24-24 24 24" stroke="url(#gold)" stroke-width="3"/>
+<path d="M1640 92v292l42-30 48 30V92" fill="#0a0e19" stroke="url(#gold)" stroke-opacity=".7" stroke-width="3"/>
+<path d="M1668 165h42M1689 142v76M1665 202l24-24 24 24" stroke="url(#gold)" stroke-width="3"/>
+<!-- foreground traveler -->
+<path d="M1284 443q-36-75 4-140 39-62 100-39 56 19 67 91 3 42-12 81Z" fill="#060a12"/>
+<path d="M1288 355q-12-89 53-120 49-25 91 19 29 31 21 95l-28-33-18-57-38 27-38 4-26 48Z" fill="#090d17"/>
+<path d="M1278 428q-65 75-82 200-12 93-48 186 103 63 239 33 103-25 180-95-69-61-90-180-23-130-75-156-55 44-124 12Z" fill="url(#cape)" stroke="#3e3c50" stroke-width="4"/>
+<path d="M1313 448q-45 144-68 382m134-378q21 164 60 364" stroke="#d0a05f" stroke-opacity=".65" stroke-width="6"/>
+<path d="M1285 475q-88 128-157 276 101-10 168-83m102-187q118 83 245 84-43 91-180 142" fill="#0a0f1b" stroke="#7a6047" stroke-opacity=".7" stroke-width="4"/>
+<path d="M1325 411q34 30 92 9" stroke="#d8ad70" stroke-width="7" stroke-opacity=".7"/>
+<path d="M1272 454 1216 616m226-167 61 173" stroke="#c2a071" stroke-width="8" stroke-linecap="round"/>
+<path d="M1206 610l-23 112m304-101 35 104" stroke="#9ba2b3" stroke-width="5" stroke-linecap="round"/>
+<path d="M1177 719l-15 80m377-71 18 83" stroke="#b78b56" stroke-width="3"/>
+<path d="M1248 526q65 43 154 10" stroke="#d8ad70" stroke-width="5" stroke-opacity=".75"/>
+<path d="M1286 528 1334 575 1404 533" stroke="#c89a5f" stroke-width="3"/>
+<!-- twin sword hilts -->
+<path d="M1253 430 1194 344M1472 424l65-97" stroke="#c8a06b" stroke-width="9" stroke-linecap="round"/>
+<path d="m1179 345 31-23 31 44m-10 58 32-23 31 41M1520 331l31-19 28 34m-61 57 35-22 31 40" stroke="#d8b579" stroke-width="7" stroke-linecap="round"/>
+<!-- foreground gold motes -->
+<g fill="#f2c77e" opacity=".85" filter="url(#glow)">
+ <circle cx="240" cy="472" r="3"/><circle cx="330" cy="603" r="2"/><circle cx="535" cy="764" r="3"/>
+ <circle cx="820" cy="500" r="2"/><circle cx="1510" cy="580" r="3"/><circle cx="1585" cy="705" r="2"/>
+ <circle cx="1730" cy="500" r="3"/><circle cx="990" cy="130" r="2"/><circle cx="1430" cy="145" r="2"/>
+</g>
+</svg>

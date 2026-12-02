@@ -6,12 +6,12 @@ import { useState } from "react";
 import Image from "next/image";
 
 const links = [
-  { href: "/", label: "Início" },
-  { href: "/personagens", label: "Personagens" },
-  { href: "/universos", label: "Universos" },
-  { href: "/historias", label: "Histórias" },
-  { href: "/estudio", label: "Estúdio" },
-  { href: "/sobre", label: "Sobre" },
+  { href: "/", label: "Início", symbol: "⌂" },
+  { href: "/personagens", label: "Personagens", symbol: "♙" },
+  { href: "/universos", label: "Universos", symbol: "◉" },
+  { href: "/historias", label: "Histórias", symbol: "▤" },
+  { href: "/estudio", label: "Estúdio", symbol: "✒" },
+  { href: "/biblioteca", label: "Biblioteca", symbol: "▱" },
 ];
 
 export function SiteHeader() {
@@ -22,7 +22,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="header-inner">
         <Link className="brand" href="/" aria-label="Character Archive - início" onClick={() => setMenuOpen(false)}>
-          <Image src="/character-archive-mark.svg" alt="" width={42} height={42} priority />
+          <Image src="/character-archive-mark.svg" alt="" width={48} height={48} priority />
           <span className="brand-copy">
             <strong>CHARACTER</strong>
             <span>ARCHIVE</span>
@@ -36,9 +36,7 @@ export function SiteHeader() {
           aria-expanded={menuOpen}
           onClick={() => setMenuOpen((current) => !current)}
         >
-          <span />
-          <span />
-          <span />
+          <span /><span /><span />
         </button>
 
         <nav className={menuOpen ? "main-nav is-open" : "main-nav"} aria-label="Navegação principal">
@@ -52,16 +50,15 @@ export function SiteHeader() {
                 aria-current={active ? "page" : undefined}
                 onClick={() => setMenuOpen(false)}
               >
-                {link.label}
+                <span className="nav-symbol" aria-hidden="true">{link.symbol}</span>{link.label}
               </Link>
             );
           })}
         </nav>
 
         <div className="header-actions">
-          <span className="language-chip">PT-BR <span aria-hidden="true">⌄</span></span>
-          <Link className="button button-small button-outline" href="/entrar">Entrar</Link>
-          <Link className="button button-small button-primary" href="/cadastro">Criar conta</Link>
+          <Link className="header-search" href="/biblioteca" aria-label="Buscar na biblioteca">⌕</Link>
+          <Link className="button button-small button-outline" href="/entrar"><span className="login-symbol">♙</span> Entrar</Link>
         </div>
       </div>
     </header>

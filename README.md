@@ -11,6 +11,7 @@ O Character Archive é uma plataforma em desenvolvimento para criar, organizar, 
 - **Universos:** construção de mundos, culturas, facções e cronologias.
 - **Histórias:** narrativas próprias e links para conversas compartilhadas.
 - **Estúdio de Histórias:** seleção de personagens e universos autorizados para montar um contexto copiável ou baixável para uso em uma IA externa.
+- **Biblioteca:** ponto de entrada para explorar as categorias públicas da comunidade.
 - **Sobre:** proposta e princípios do projeto.
 
 ## Estúdio de Histórias

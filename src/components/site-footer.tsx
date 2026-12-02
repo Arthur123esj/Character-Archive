@@ -17,6 +17,7 @@ export function SiteFooter() {
           <Link href="/universos">Universos</Link>
           <Link href="/historias">Histórias</Link>
           <Link href="/estudio">Estúdio</Link>
+          <Link href="/biblioteca">Biblioteca</Link>
           <Link href="/sobre">Sobre o projeto</Link>
         </div>
       </div>
