@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { SiteHeader } from "@/components/site-header";
+import { SiteFooter } from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  title: "Character Archive | Suas criações, seus mundos, suas histórias",
-  description:
-    "Crie, organize e compartilhe personagens, universos e histórias. Um espaço para dar vida às suas ideias.",
+  title: {
+    default: "Character Archive",
+    template: "%s | Character Archive",
+  },
+  description: "Crie, organize e compartilhe personagens, universos e histórias.",
 };
 
 export default function RootLayout({
@@ -14,7 +18,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="pt-BR">
-      <body>{children}</body>
+      <body>
+        <SiteHeader />
+        {children}
+        <SiteFooter />
+      </body>
     </html>
   );
 }

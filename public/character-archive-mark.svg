@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gold" x1="20" y1="13" x2="108" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0C5"/>
+      <stop offset=".48" stop-color="#D8A953"/>
+      <stop offset="1" stop-color="#8E622E"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="48" stroke="url(#gold)" stroke-opacity=".52" stroke-width="1.7"/>
+  <circle cx="64" cy="64" r="39" stroke="url(#gold)" stroke-opacity=".25" stroke-width="1.1" stroke-dasharray="2 5"/>
+  <path d="M64 5 70 43 64 36 58 43 64 5Z" fill="url(#gold)"/>
+  <path d="M64 123 58 85 64 92 70 85 64 123Z" fill="url(#gold)" opacity=".8"/>
+  <path d="M5 64 43 58 36 64 43 70 5 64Z" fill="url(#gold)" opacity=".8"/>
+  <path d="M123 64 85 70 92 64 85 58 123 64Z" fill="url(#gold)" opacity=".8"/>
+  <path d="M64 39c-10-7-21-8-30-4v38c9-4 20-3 30 4V39Z" fill="#171923" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M64 39c10-7 21-8 30-4v38c-9-4-20-3-30 4V39Z" fill="#171923" stroke="url(#gold)" stroke-width="2.6" stroke-linejoin="round"/>
+  <path d="M64 39v38M39 46c7-2 14 0 20 4M89 46c-7-2-14 0-20 4M40 57c7-2 13 0 19 4M88 57c-7-2-13 0-19 4" stroke="url(#gold)" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="m64 27 3.5 6.5L64 40l-3.5-6.5L64 27Z" fill="url(#gold)"/>
+  <path d="M23 91 29 85M105 91 99 85M23 37l6 6M105 37l-6 6" stroke="url(#gold)" stroke-width="2" stroke-linecap="round"/>
+</svg>
