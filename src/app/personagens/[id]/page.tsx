@@ -23,7 +23,12 @@ export default async function CharacterDetailPage({ params }: Props) {
     where: { id },
     include: {
       owner: { select: { id: true, name: true } },
-      universes: { select: { id: true, name: true, visibility: true } },
+      universes: {
+        where: user
+          ? { OR: [{ visibility: "PUBLIC" }, { ownerId: user.id }] }
+          : { visibility: "PUBLIC" },
+        select: { id: true, name: true },
+      },
     },
   });
 
