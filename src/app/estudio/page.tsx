@@ -80,7 +80,7 @@ export default async function StudioPage() {
           { title: "Personalidade", value: character.personality ?? "" },
           { title: "Habilidades e poderes", value: character.abilities ?? "" },
           { title: "História e passado", value: character.backstory ?? "" },
-          { title: "Universos públicos relacionados", value: character.universes.map((universe) => universe.name).join(", ") },
+          { title: "Universos relacionados", value: character.universes.map((universe) => universe.name).join(", ") },
         ].filter((section) => section.value.trim().length > 0),
       };
     });
