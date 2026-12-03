@@ -130,7 +130,7 @@ export default function HomePage() {
         <div className="hero-bottom content-width">
           <span>CHARACTER ARCHIVE</span>
           <span>UM LUGAR PARA CADA IDEIA</span>
-          <a href="#explore">DESCUBRA O ARQUIVO ↓</a>
+          <Link href="#explore">DESCUBRA O ARQUIVO ↓</Link>
         </div>
       </section>
 
