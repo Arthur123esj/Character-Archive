@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { deleteCharacterAction } from "@/lib/actions/characters";
+import { DeleteContentForm } from "@/components/delete-content-form";
 
 export const metadata: Metadata = { title: "Ficha de personagem" };
 export const dynamic = "force-dynamic";
@@ -59,6 +61,7 @@ export default async function CharacterDetailPage({ params }: Props) {
           <div className="detail-stat"><small>ESPÉCIE / ORIGEM</small><strong>{character.species || "Não informada"}</strong></div>
           <div className="detail-stat"><small>FUNÇÃO</small><strong>{character.role || "Não informada"}</strong></div>
           <div className="detail-stat"><small>UNIVERSOS</small>{character.universes.length ? character.universes.map((universe) => <Link href={`/universos/${universe.id}`} key={universe.id}>{universe.name} ↗</Link>) : <strong>Independente</strong>}</div>
+          {isOwner && <DeleteContentForm id={character.id} label="Excluir personagem" confirmation={`Tem certeza de que deseja excluir “${character.name}”? Essa ação não pode ser desfeita.`} action={deleteCharacterAction} />}
         </aside>
       </section>
     </main>
