@@ -146,7 +146,6 @@ export function StudioWorkspace({
           aria-label="Texto do contexto confirmado"
           readOnly
           value={context}
-          onFocus={(event) => event.currentTarget.select()}
         />
         <div className="preview-meta"><span>{context.length.toLocaleString("pt-BR")} caracteres</span><span>{confirmedItemsCount} itens incluídos</span></div>
         <StudioExportActions text={context} disabled={confirmedItemsCount === 0} />
