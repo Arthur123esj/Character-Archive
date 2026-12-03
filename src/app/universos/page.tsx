@@ -41,7 +41,7 @@ export default async function UniversesPage() {
         {!hasDatabase ? (
           <div className="data-state"><strong>O arquivo ainda não está conectado ao banco de dados.</strong><p>Configure DATABASE_URL e DIRECT_URL no arquivo .env para começar a salvar universos.</p></div>
         ) : universes.length === 0 ? (
-          <div className="data-state"><strong>Ainda não há universos por aqui.</strong><p>Comece criando um mundo. Você poderá adicionar personagens e desenvolver seus detalhes depois.</p><Link href="/universos/novo" className="button button-primary">＋ Criar universo</Link></div>
+          <div className="data-state"><strong>Ainda não há universos por aqui.</strong><p>Quando você criar universos ou a comunidade publicar novos mundos, eles aparecerão aqui. Você poderá adicionar personagens e desenvolver seus detalhes depois.</p></div>
         ) : (
           <div className="universe-grid">
             {universes.map((world, index) => (
