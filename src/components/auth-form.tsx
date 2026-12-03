@@ -37,7 +37,7 @@ export function AuthForm({ mode }: { mode: "register" | "login" }) {
       {state.error && <p className="form-feedback error" role="alert">{state.error}</p>}
       {state.success && <p className="form-feedback success" role="status">{state.success}</p>}
       <button className="button button-primary button-large form-submit" type="submit" disabled={pending}>
-        {pending ? "Aguarde..." : isRegister ? "Criar minha conta" : "Entrar no meu arquivo"}
+        {pending ? "Aguarde..." : isRegister ? "Criar minha conta" : "Entrar"}
       </button>
       <p className="auth-switch">
         {isRegister ? "Já tem uma conta?" : "Ainda não tem uma conta?"}{" "}
