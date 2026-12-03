@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Visibility {
+  PRIVATE
+  UNLISTED
+  PUBLIC
+}
+
+model User {
+  id           String      @id @default(cuid())
+  name         String
+  email        String      @unique
+  passwordHash String
+  createdAt    DateTime    @default(now())
+  updatedAt    DateTime    @updatedAt
+  characters   Character[]
+  universes    Universe[]
+}
+
+model Character {
+  id          String       @id @default(cuid())
+  ownerId     String
+  name        String
+  role        String?
+  age         String?
+  species     String?
+  description String       @db.Text
+  appearance  String?      @db.Text
+  personality String?      @db.Text
+  abilities   String?      @db.Text
+  backstory   String?      @db.Text
+  visibility  Visibility   @default(PRIVATE)
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  universes   Universe[]   @relation("CharacterUniverses")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([ownerId])
+  @@index([visibility])
+  @@index([name])
+}
+
+model Universe {
+  id          String       @id @default(cuid())
+  ownerId     String
+  name        String
+  genre       String?
+  description String       @db.Text
+  setting     String?      @db.Text
+  geography   String?      @db.Text
+  cultures    String?      @db.Text
+  factions    String?      @db.Text
+  rules       String?      @db.Text
+  timeline    String?      @db.Text
+  visibility  Visibility   @default(PRIVATE)
+  owner       User         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  characters  Character[]  @relation("CharacterUniverses")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  @@index([ownerId])
+  @@index([visibility])
+  @@index([name])
+}

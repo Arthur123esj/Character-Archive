@@ -1,16 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AuthForm } from "@/components/auth-form";
 
 export const metadata: Metadata = { title: "Entrar" };
 
 export default function SignInPage() {
   return (
     <main className="auth-page content-width">
-      <span className="section-kicker">SUA CONTA</span>
-      <h1>Entre no seu <em>arquivo.</em></h1>
-      <p>O sistema de contas ainda está sendo desenvolvido. Em breve você poderá acessar suas criações e projetos.</p>
-      <div className="auth-placeholder"><span>✦</span><strong>Login em desenvolvimento</strong><small>Cadastro, autenticação e perfis serão implementados em uma próxima etapa.</small></div>
-      <Link className="button button-outline" href="/">Voltar ao início</Link>
+      <div className="auth-page-intro">
+        <span className="section-kicker">BEM-VINDO DE VOLTA</span>
+        <h1>Entre no seu <em>arquivo.</em></h1>
+        <p>Acesse suas criações e continue desenvolvendo os mundos que imaginou.</p>
+      </div>
+      <div className="auth-panel">
+        <div className="auth-panel-heading"><span>✧</span><div><strong>Acessar conta</strong><small>Entre com seu e-mail e senha</small></div></div>
+        <AuthForm mode="login" />
+      </div>
+      <Link className="back-link" href="/">← Voltar ao início</Link>
     </main>
   );
 }

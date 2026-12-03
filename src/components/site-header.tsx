@@ -58,7 +58,7 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <Link className="header-search" href="/biblioteca" aria-label="Buscar na biblioteca">⌕</Link>
-          <Link className="button button-small button-outline" href="/entrar"><span className="login-symbol">♙</span> Entrar</Link>
+          <Link className="button button-small button-outline" href="/painel"><span className="login-symbol">♙</span> Meu arquivo</Link>
         </div>
       </div>
     </header>
