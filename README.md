@@ -13,11 +13,15 @@ O Character Archive é uma plataforma para criar, organizar e compartilhar perso
 - Criação e listagem de personagens.
 - Campos de identidade, aparência, personalidade, habilidades e história.
 - Criação e listagem de universos.
+- Criação e listagem de histórias, com resumo, texto e link externo opcional.
 - Campos para ambientação, geografia, culturas, facções, regras e cronologia.
 - Associação de personagem a um universo criado pelo próprio usuário.
 - Visibilidade privada, pública e não listada.
 - Páginas de detalhes com controle de acesso.
-- Biblioteca pública conectada ao PostgreSQL, com catálogo de personagens e universos publicados, busca textual, filtro por categoria e paginação.
+- Exclusão de personagens, universos e histórias pelo próprio criador, sempre com confirmação.
+- Exclusão de um universo preserva os personagens associados e remove apenas os vínculos.
+- Moderação administrativa de personagens, universos e histórias de qualquer usuário, com motivo opcional e registro de auditoria.
+- Biblioteca pública conectada ao PostgreSQL, com catálogo de personagens, universos e histórias publicados, busca textual, filtro por categoria e paginação.
 - Conteúdos privados e não listados são excluídos do catálogo público.
 
 ## Estúdio de Histórias
@@ -99,4 +103,4 @@ O projeto está preparado para PostgreSQL gerenciado, com conexão agrupada para
 
 ## Estado do projeto
 
-Cadastro, autenticação, personagens, universos e a primeira versão de consulta do painel administrativo estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e executar a migração inicial. Recursos avançados como edição completa, colaboração, comentários, moderação, upload de imagens, publicação de histórias e traduções da interface serão desenvolvidos em etapas posteriores. A Biblioteca já consulta personagens e universos com visibilidade pública; a área de histórias permanece em desenvolvimento porque ainda não existe um modelo de publicação de histórias no banco.
+Cadastro, autenticação, personagens, universos, histórias, exclusão própria e moderação administrativa estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e aplicar todas as migrações pendentes com `npm run db:migrate`. Recursos avançados como edição completa, colaboração, comentários, upload de imagens e traduções da interface serão desenvolvidos em etapas posteriores.
