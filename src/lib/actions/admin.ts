@@ -41,6 +41,7 @@ export async function adminDeleteContentAction(formData: FormData): Promise<void
     });
 
     revalidatePath("/personagens");
+    revalidatePath("/universos");
     revalidatePath(`/personagens/${id}`);
   } else if (targetType === "UNIVERSE") {
     const target = await prisma.universe.findUnique({
