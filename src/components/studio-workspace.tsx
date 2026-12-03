@@ -137,10 +137,6 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
 
   const characterCount = items.filter((item) => item.kind === "CHARACTER").length;
   const universeCount = items.filter((item) => item.kind === "UNIVERSE").length;
-  const selectionChanged =
-    draftSelectedIds.length !== confirmedIds.length ||
-    draftSelectedIds.some((id) => !confirmedIds.includes(id));
-
   return (
     <section className="content-width studio-workspace">
       <div className="studio-selection">
