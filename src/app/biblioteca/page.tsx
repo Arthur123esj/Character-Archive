@@ -202,7 +202,7 @@ export default async function LibraryPage({ searchParams }: Props) {
                       {characters.map((character, index) => (
                         <article className={`character-card ${["violet", "blue", "amber"][index % 3]}`} key={character.id}>
                           <Link className="catalog-card-link" href={`/personagens/${character.id}`}>
-                            <div className="character-art"><span>{character.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>CHARACTER PROFILE</small></div>
+                            <div className="character-art"><span>{character.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>CHARACTER PROFILE</small></div>
                             <div className="character-card-body">
                               <span className="card-overline">{character.role || "Personagem"}</span><h3>{character.name}</h3><p>{character.description}</p>
                               {character.universes.length > 0 && <div className="tag-row">{character.universes.map((universe) => <span className="tag" key={universe.id}>{universe.name}</span>)}</div>}
@@ -222,7 +222,7 @@ export default async function LibraryPage({ searchParams }: Props) {
                       {universes.map((universe, index) => (
                         <article className={`universe-card ${["amber", "blue", "violet"][index % 3]}`} key={universe.id}>
                           <Link className="catalog-card-link" href={`/universos/${universe.id}`}>
-                            <div className="universe-art"><div className="universe-orbit" /><span>{universe.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>WORLD ARCHIVE</small></div>
+                            <div className="universe-art"><div className="universe-orbit" /><span>{universe.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>WORLD ARCHIVE</small></div>
                             <div className="universe-card-body">
                               <span className="card-overline">{universe.genre || "Universo ficcional"}</span><h3>{universe.name}</h3><p>{universe.description}</p>
                               {universe.characters.length > 0 && <div className="tag-row">{universe.characters.map((character) => <span className="tag" key={character.id}>{character.name}</span>)}</div>}
