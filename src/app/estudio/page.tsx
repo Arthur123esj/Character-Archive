@@ -6,14 +6,45 @@ import { StudioWorkspace, type StudioItem } from "@/components/studio-workspace"
 export const metadata: Metadata = { title: "Estúdio" };
 export const dynamic = "force-dynamic";
 
-export default async function StudioPage() {
+type SearchValue = string | string[] | undefined;
+type PageProps = {
+  searchParams: Promise<{
+    q?: string;
+    tipo?: string;
+    selected?: SearchValue;
+    confirmed?: SearchValue;
+    intent?: string;
+  }>;
+};
+
+function asStringList(value: SearchValue): string[] {
+  const values = Array.isArray(value) ? value : value ? [value] : [];
+  return [...new Set(values.map((item) => item.trim()).filter(Boolean))];
+}
+
+export default async function StudioPage({ searchParams }: PageProps) {
+  const params = await searchParams;
   const hasDatabase = Boolean(process.env.DATABASE_URL);
   const user = await getCurrentUser();
+
+  const query = (params.q ?? "").trim().slice(0, 100);
+  const filter =
+    params.tipo === "CHARACTER" || params.tipo === "UNIVERSE"
+      ? params.tipo
+      : "ALL";
+
+  const submittedSelectedIds = asStringList(params.selected);
+  const selectedIds = params.intent === "clear" ? [] : submittedSelectedIds;
+  const confirmedIds =
+    params.intent === "confirm"
+      ? selectedIds
+      : asStringList(params.confirmed);
+
   const visibleToUser = user
     ? { OR: [{ visibility: "PUBLIC" as const }, { ownerId: user.id }] }
     : { visibility: "PUBLIC" as const };
 
-  let items: StudioItem[] = [];
+  let allItems: StudioItem[] = [];
 
   if (hasDatabase) {
     const [characters, universes] = await Promise.all([
@@ -102,8 +133,68 @@ export default async function StudioPage() {
       ].filter((section) => section.value.trim().length > 0),
     }));
 
-    items = [...universeItems, ...characterItems];
+    allItems = [...universeItems, ...characterItems];
   }
+
+  const normalizedQuery = query.toLocaleLowerCase("pt-BR");
+  const visibleItems = allItems.filter((item) => {
+    if (filter !== "ALL" && item.kind !== filter) return false;
+    if (!normalizedQuery) return true;
+
+    const searchable = [
+      item.name,
+      item.subtitle,
+      item.creator,
+      ...item.sections.flatMap((section) => [section.title, section.value]),
+    ].join(" ").toLocaleLowerCase("pt-BR");
+
+    return searchable.includes(normalizedQuery);
+  });
+
+  const visibleIds = new Set(visibleItems.map((item) => item.id));
+  const hiddenSelectedIds = selectedIds.filter((id) => !visibleIds.has(id));
+  const selectedCount = allItems.filter((item) => selectedIds.includes(item.id)).length;
+  const confirmedItems = allItems.filter((item) => confirmedIds.includes(item.id));
+
+  const contextLines = [
+    "# CHARACTER ARCHIVE — CONTEXTO PARA CRIAÇÃO",
+    "",
+    "Use as informações abaixo como referência para desenvolver uma história. Preserve os fatos, características, limitações e regras descritas. Não invente detalhes como se fossem informações oficiais do arquivo.",
+    "",
+  ];
+
+  if (confirmedItems.length === 0) {
+    contextLines.push("Nenhum personagem ou universo foi confirmado ainda.");
+  } else {
+    for (const item of confirmedItems) {
+      contextLines.push(`## ${item.kind === "CHARACTER" ? "PERSONAGEM" : "UNIVERSO"}: ${item.name}`);
+      contextLines.push(`Criado por: ${item.creator}`);
+      if (item.subtitle && item.subtitle !== (item.kind === "CHARACTER" ? "Personagem" : "Universo")) {
+        contextLines.push(`Categoria: ${item.subtitle}`);
+      }
+      contextLines.push("");
+      for (const section of item.sections) {
+        contextLines.push(`### ${section.title}`);
+        contextLines.push(section.value);
+        contextLines.push("");
+      }
+    }
+  }
+
+  contextLines.push("---");
+  contextLines.push("Créditos: respeite a autoria dos conteúdos e as condições de uso definidas por seus criadores.");
+  const context = contextLines.join("\n").trim();
+
+  const feedback =
+    params.intent === "confirm"
+      ? confirmedItems.length
+        ? `${confirmedItems.length} ${confirmedItems.length === 1 ? "item confirmado" : "itens confirmados"}. O contexto foi atualizado na caixa ao lado.`
+        : "Seleção concluída. A caixa de contexto foi limpa."
+      : params.intent === "clear"
+        ? "Seleção limpa. O contexto confirmado anterior foi mantido."
+        : params.intent === "filter"
+          ? "Filtro aplicado. Marque as criações e clique em Concluído."
+          : "";
 
   return (
     <main className="inner-page studio-page">
@@ -114,7 +205,21 @@ export default async function StudioPage() {
         <div className="studio-notice"><span>✦</span><div><strong>Sem IA integrada.</strong><p>O Character Archive não gera respostas nem cobra tokens. Você usa sua própria ferramenta de IA.</p></div></div>
       </section>
 
-      <StudioWorkspace items={items} databaseReady={hasDatabase} />
+      <StudioWorkspace
+        items={visibleItems}
+        totalItems={allItems.length}
+        characterCount={allItems.filter((item) => item.kind === "CHARACTER").length}
+        universeCount={allItems.filter((item) => item.kind === "UNIVERSE").length}
+        databaseReady={hasDatabase}
+        query={query}
+        filter={filter}
+        selectedIds={selectedIds}
+        hiddenSelectedIds={hiddenSelectedIds}
+        confirmedIds={confirmedIds}
+        confirmedItemsCount={confirmedItems.length}
+        context={context}
+        feedback={feedback}
+      />
     </main>
   );
 }
