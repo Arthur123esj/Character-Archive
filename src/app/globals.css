@@ -1745,3 +1745,53 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   }
   .studio-filter-select select { width: 100%; }
 }
+
+
+/* Studio form-based filtering and confirmation: works without React event handlers. */
+.studio-selection-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.studio-filter-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+.studio-filter-actions .button {
+  min-height: 36px;
+}
+.studio-selection-form .studio-selection-list {
+  margin-top: 14px;
+}
+.studio-selection-form .studio-selection-footer {
+  margin-top: 14px;
+}
+.studio-selection-form .studio-complete-button {
+  min-height: 48px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+.studio-selection-form .studio-complete-button:disabled {
+  opacity: 1;
+}
+.studio-selection-form .selection-card {
+  user-select: none;
+}
+.studio-selection-form .studio-select-checkbox {
+  pointer-events: auto;
+}
+.studio-preview-hint {
+  margin: 9px 0 0;
+  color: #8992a0;
+  font-size: 8px;
+  line-height: 1.6;
+}
+@media (max-width: 560px) {
+  .studio-filter-actions {
+    justify-content: stretch;
+  }
+  .studio-filter-actions .button {
+    width: 100%;
+  }
+}
