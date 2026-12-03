@@ -189,20 +189,33 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
               const isCharacter = item.kind === "CHARACTER";
 
               return (
-                <button
-                  type="button"
+                <label
                   className={checked ? "selection-card is-selected" : "selection-card"}
                   key={item.id}
-                  aria-pressed={checked}
-                  onClick={() => toggleItem(item.id)}
                 >
+                  <input
+                    className="studio-select-checkbox"
+                    type="checkbox"
+                    checked={checked}
+                    onChange={(event) => {
+                      const isChecked = event.currentTarget.checked;
+                      setDraftSelectedIds((current) => {
+                        if (isChecked) {
+                          return current.includes(item.id) ? current : [...current, item.id];
+                        }
+                        return current.filter((itemId) => itemId !== item.id);
+                      });
+                      setFeedback("");
+                    }}
+                    aria-label={`Selecionar ${isCharacter ? "personagem" : "universo"} ${item.name}`}
+                  />
                   <span className={isCharacter ? "selection-icon violet" : "selection-icon amber"} aria-hidden="true">{isCharacter ? "✧" : "◈"}</span>
                   <span className="selection-copy">
                     <strong>{item.name}</strong>
                     <small>{isCharacter ? "Personagem" : "Universo"}{item.subtitle ? ` · ${item.subtitle}` : ""} · por {item.creator}</small>
                   </span>
                   <span className="selection-check" aria-hidden="true">{checked ? "✓" : ""}</span>
-                </button>
+                </label>
               );
             })
           )}
@@ -215,7 +228,7 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
         <button
           className="button button-primary studio-complete-button"
           type="button"
-          disabled={!selectionChanged}
+          disabled={draftSelectedIds.length === 0 && confirmedIds.length === 0}
           onClick={completeSelection}
         >
           Concluído — enviar para a caixa de texto
