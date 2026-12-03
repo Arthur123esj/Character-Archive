@@ -1,4 +1,4 @@
-import { CopyContextButton } from "@/components/copy-context-button";
+import { StudioExportActions } from "@/components/studio-export-actions";
 
 export type StudioSection = {
   title: string;
@@ -149,11 +149,9 @@ export function StudioWorkspace({
           onFocus={(event) => event.currentTarget.select()}
         />
         <div className="preview-meta"><span>{context.length.toLocaleString("pt-BR")} caracteres</span><span>{confirmedItemsCount} itens incluídos</span></div>
-        <div className="preview-actions">
-          <CopyContextButton text={context} disabled={confirmedItemsCount === 0} />
-          <span className="studio-preview-hint">Você também pode clicar na caixa, pressionar Ctrl + A e depois Ctrl + C.</span>
-        </div>
-        <p className="copy-help" role="status">{feedback || (confirmedItemsCount ? "Seleção confirmada. O contexto está pronto para copiar." : "Marque suas criações e clique em Concluído para preencher esta caixa.")}</p>
+        <StudioExportActions text={context} disabled={confirmedItemsCount === 0} />
+        <p className="studio-preview-hint">Você também pode clicar na caixa, pressionar Ctrl + A e depois Ctrl + C.</p>
+        {feedback && <p className="copy-help" role="status">{feedback}</p>}
       </div>
     </section>
   );
