@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { getCurrentUser, isAdminEmail } from "@/lib/auth";
+import { getCurrentUser } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: {
@@ -22,7 +22,7 @@ export default async function RootLayout({
   return (
     <html lang="pt-BR">
       <body>
-        <SiteHeader isAuthenticated={Boolean(user)} isAdmin={Boolean(user && isAdminEmail(user.email))} />
+        <SiteHeader isAuthenticated={Boolean(user)} isAdmin={user?.role === "ADMIN"} />
         {children}
         <SiteFooter />
       </body>
