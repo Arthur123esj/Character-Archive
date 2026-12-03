@@ -105,6 +105,7 @@ export async function deleteCharacterAction(formData: FormData): Promise<void> {
 
   await prisma.character.delete({ where: { id: character.id } });
   revalidatePath("/personagens");
+  revalidatePath("/universos");
   revalidatePath("/painel");
   revalidatePath("/biblioteca");
   revalidatePath("/estudio");
