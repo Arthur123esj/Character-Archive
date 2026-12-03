@@ -3,6 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { deleteUniverseAction } from "@/lib/actions/universes";
+import { DeleteContentForm } from "@/components/delete-content-form";
 
 export const metadata: Metadata = { title: "Universo" };
 export const dynamic = "force-dynamic";
@@ -64,6 +66,7 @@ export default async function UniverseDetailPage({ params }: Props) {
           <div className="detail-stat"><small>CRIADOR</small><strong>{universe.owner.name}</strong></div>
           <div className="detail-stat"><small>PERSONAGENS VINCULADOS</small><strong>{visibleCharacters.length}</strong></div>
           <Link className="button button-primary sidebar-action" href="/personagens/novo">＋ Criar personagem</Link>
+          {isOwner && <DeleteContentForm id={universe.id} label="Excluir universo" confirmation={`Tem certeza de que deseja excluir “${universe.name}”? Os personagens vinculados continuarão existindo, mas perderão o vínculo com este universo. Essa ação não pode ser desfeita.`} action={deleteUniverseAction} />}
         </aside>
       </section>
     </main>
