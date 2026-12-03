@@ -1,7 +1,7 @@
 import "server-only";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { SignJWT, jwtVerify } from "jose";
 import { prisma } from "@/lib/prisma";
 
@@ -70,5 +70,20 @@ export async function getCurrentUser() {
 export async function requireUser() {
   const user = await getCurrentUser();
   if (!user) redirect("/entrar");
+  return user;
+}
+
+/**
+ * The administrator account is configured only through the private
+ * ADMIN_EMAIL environment variable. It is never exposed to the browser.
+ */
+export function isAdminEmail(email: string) {
+  const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
+  return Boolean(configuredEmail && email.trim().toLowerCase() === configuredEmail);
+}
+
+export async function requireAdmin() {
+  const user = await requireUser();
+  if (!isAdminEmail(user.email)) notFound();
   return user;
 }
