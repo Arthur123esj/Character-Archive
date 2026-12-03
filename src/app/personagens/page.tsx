@@ -41,7 +41,7 @@ export default async function CharactersPage() {
         {!hasDatabase ? (
           <div className="data-state"><strong>O arquivo ainda não está conectado ao banco de dados.</strong><p>Configure as variáveis DATABASE_URL e DIRECT_URL no arquivo .env para carregar e salvar personagens.</p></div>
         ) : characters.length === 0 ? (
-          <div className="data-state"><strong>Ainda não há personagens por aqui.</strong><p>Crie o primeiro personagem do seu arquivo ou volte depois para explorar as criações públicas da comunidade.</p><Link href="/personagens/novo" className="button button-primary">＋ Criar personagem</Link></div>
+          <div className="data-state"><strong>Ainda não há personagens por aqui.</strong><p>Quando você criar personagens ou a comunidade publicar novas fichas, elas aparecerão aqui.</p></div>
         ) : (
           <div className="character-grid">
             {characters.map((character, index) => (
