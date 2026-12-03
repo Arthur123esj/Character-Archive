@@ -215,7 +215,7 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
         <button
           className="button button-primary studio-complete-button"
           type="button"
-          disabled={!selectionChanged && draftSelectedIds.length === 0}
+          disabled={!selectionChanged}
           onClick={completeSelection}
         >
           Concluído — enviar para a caixa de texto
