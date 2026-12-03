@@ -3,7 +3,7 @@
 import "server-only";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/auth";
@@ -89,4 +89,24 @@ export async function createCharacterAction(_previous: ActionState, formData: Fo
   revalidatePath("/personagens");
   revalidatePath("/painel");
   redirect(`/personagens/${characterId}`);
+}
+
+
+export async function deleteCharacterAction(formData: FormData): Promise<void> {
+  const user = await requireUser();
+  const id = String(formData.get("id") ?? "").trim();
+  if (!id || id.length > 100) notFound();
+
+  const character = await prisma.character.findFirst({
+    where: { id, ownerId: user.id },
+    select: { id: true },
+  });
+  if (!character) notFound();
+
+  await prisma.character.delete({ where: { id: character.id } });
+  revalidatePath("/personagens");
+  revalidatePath("/painel");
+  revalidatePath("/biblioteca");
+  revalidatePath("/estudio");
+  redirect("/personagens");
 }
