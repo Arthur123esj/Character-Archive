@@ -9,6 +9,7 @@ O Character Archive é uma plataforma para criar, organizar e compartilhar perso
 - Cadastro de conta com validação de e-mail e senha.
 - Login e sessão protegida por cookie HTTP-only.
 - Painel pessoal com resumo das criações.
+- Painel administrativo privado para a conta configurada em `ADMIN_EMAIL`, com indicadores e listagens recentes de usuários, personagens e universos.
 - Criação e listagem de personagens.
 - Campos de identidade, aparência, personalidade, habilidades e história.
 - Criação e listagem de universos.
@@ -58,6 +59,7 @@ Requisitos: Node.js 20.19 ou superior e npm.
    - `DATABASE_URL`: conexão PostgreSQL com pool para a aplicação.
    - `DIRECT_URL`: conexão direta para migrações.
    - `AUTH_SECRET`: segredo aleatório com pelo menos 32 caracteres.
+   - `ADMIN_EMAIL`: e-mail exato da conta que terá acesso administrativo. A verificação é feita no servidor; não use o prefixo `NEXT_PUBLIC_`.
 
    Para gerar o segredo no PowerShell:
 
@@ -88,4 +90,4 @@ O projeto está preparado para PostgreSQL gerenciado, com conexão agrupada para
 
 ## Estado do projeto
 
-Cadastro, autenticação, personagens e universos estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e executar a migração inicial. Recursos avançados como edição completa, colaboração, comentários, moderação, upload de imagens, publicação de histórias e traduções da interface serão desenvolvidos em etapas posteriores.
+Cadastro, autenticação, personagens, universos e a primeira versão de consulta do painel administrativo estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e executar a migração inicial. Recursos avançados como edição completa, colaboração, comentários, moderação, upload de imagens, publicação de histórias e traduções da interface serão desenvolvidos em etapas posteriores.
