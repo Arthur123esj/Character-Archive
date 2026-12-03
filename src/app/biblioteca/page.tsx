@@ -1,35 +1,212 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Biblioteca" };
+export const dynamic = "force-dynamic";
 
-const collections = [
-  { href: "/personagens", title: "Personagens", description: "Perfis, protagonistas, antagonistas e NPCs.", count: "ARQUIVO 01", icon: "♙" },
-  { href: "/universos", title: "Universos", description: "Mundos, regiões, civilizações e sistemas.", count: "ARQUIVO 02", icon: "◉" },
-  { href: "/historias", title: "Histórias", description: "Narrativas, crônicas, campanhas e aventuras.", count: "ARQUIVO 03", icon: "▤" },
-];
+type Props = {
+  searchParams: Promise<{ q?: string; tipo?: string }>;
+};
 
-export default function LibraryPage() {
+export default async function LibraryPage({ searchParams }: Props) {
+  const params = await searchParams;
+  const query = (params.q ?? "").trim().slice(0, 100);
+  const type = params.tipo === "personagens" || params.tipo === "universos" ? params.tipo : "todos";
+  const hasDatabase = Boolean(process.env.DATABASE_URL);
+
+  const characterWhere = {
+    visibility: "PUBLIC" as const,
+    ...(query
+      ? {
+          OR: [
+            { name: { contains: query, mode: "insensitive" as const } },
+            { role: { contains: query, mode: "insensitive" as const } },
+            { description: { contains: query, mode: "insensitive" as const } },
+          ],
+        }
+      : {}),
+  };
+
+  const universeWhere = {
+    visibility: "PUBLIC" as const,
+    ...(query
+      ? {
+          OR: [
+            { name: { contains: query, mode: "insensitive" as const } },
+            { genre: { contains: query, mode: "insensitive" as const } },
+            { description: { contains: query, mode: "insensitive" as const } },
+          ],
+        }
+      : {}),
+  };
+
+  const [characterCount, universeCount, characters, universes] = hasDatabase
+    ? await Promise.all([
+        prisma.character.count({ where: { visibility: "PUBLIC" } }),
+        prisma.universe.count({ where: { visibility: "PUBLIC" } }),
+        type === "universos"
+          ? Promise.resolve([])
+          : prisma.character.findMany({
+              where: characterWhere,
+              include: {
+                owner: { select: { name: true } },
+                universes: {
+                  where: { visibility: "PUBLIC" },
+                  select: { id: true, name: true },
+                  take: 2,
+                },
+              },
+              orderBy: { updatedAt: "desc" },
+              take: 8,
+            }),
+        type === "personagens"
+          ? Promise.resolve([])
+          : prisma.universe.findMany({
+              where: universeWhere,
+              include: {
+                owner: { select: { name: true } },
+                characters: {
+                  where: { visibility: "PUBLIC" },
+                  select: { id: true, name: true },
+                  take: 3,
+                },
+              },
+              orderBy: { updatedAt: "desc" },
+              take: 8,
+            }),
+      ])
+    : [0, 0, [], []];
+
+  const hasResults = characters.length > 0 || universes.length > 0;
+
   return (
-    <main className="inner-page">
+    <main className="inner-page library-page">
       <section className="page-hero content-width">
         <span className="section-kicker">05 — BIBLIOTECA DO ARQUIVO</span>
         <h1>Explore novas <em>criações.</em></h1>
-        <p>A Biblioteca reúne as áreas públicas do Character Archive. Descubra personagens, conheça universos e encontre histórias criadas pela comunidade.</p>
+        <p>
+          Descubra personagens e universos que seus criadores decidiram compartilhar
+          publicamente. Conteúdo privado e não listado não aparece neste catálogo.
+        </p>
       </section>
-      <section className="content-width listing-section">
-        <div className="listing-heading"><div><span className="section-kicker">NAVEGUE POR CATEGORIA</span><h2>O que você quer descobrir?</h2></div><span className="demo-tag">ESTRUTURA DE DEMONSTRAÇÃO</span></div>
-        <div className="library-grid">
-          {collections.map((item) => (
-            <a className="library-card" href={item.href} key={item.href}>
-              <span className="library-card-icon">{item.icon}</span>
-              <span className="library-card-count">{item.count}</span>
-              <h3>{item.title}</h3>
-              <p>{item.description}</p>
-              <span className="library-card-link">Explorar seção ↗</span>
-            </a>
-          ))}
+
+      <section className="content-width library-catalog">
+        {!hasDatabase ? (
+          <div className="data-state">
+            <strong>O catálogo está aguardando a conexão com o banco.</strong>
+            <p>Configure DATABASE_URL para consultar as criações públicas.</p>
+          </div>
+        ) : (
+          <>
+            <div className="library-summary">
+              <article><span>♙</span><div><strong>{characterCount}</strong><small>PERSONAGENS PÚBLICOS</small></div></article>
+              <article><span>◉</span><div><strong>{universeCount}</strong><small>UNIVERSOS PÚBLICOS</small></div></article>
+            </div>
+
+            <form className="library-search" action="/biblioteca" method="get">
+              <label className="library-search-field">
+                <span aria-hidden="true">⌕</span>
+                <input
+                  type="search"
+                  name="q"
+                  defaultValue={query}
+                  placeholder="Buscar por nome, função, gênero ou descrição..."
+                  maxLength={100}
+                  aria-label="Buscar criações públicas"
+                />
+              </label>
+              <select name="tipo" defaultValue={type} aria-label="Filtrar categoria">
+                <option value="todos">Todas as categorias</option>
+                <option value="personagens">Personagens</option>
+                <option value="universos">Universos</option>
+              </select>
+              <button className="button button-primary" type="submit">Buscar</button>
+              {query || type !== "todos" ? <Link className="library-clear" href="/biblioteca">Limpar filtros</Link> : null}
+            </form>
+
+            <div className="library-results-heading">
+              <div>
+                <span className="section-kicker">CONTEÚDO DA COMUNIDADE</span>
+                <h2>{query ? `Resultados para “${query}”` : "Criações compartilhadas"}</h2>
+              </div>
+              <span className="demo-tag">SOMENTE PÚBLICOS</span>
+            </div>
+
+            {hasResults ? (
+              <>
+                {characters.length > 0 && (
+                  <section className="library-result-section">
+                    <div className="library-subheading">
+                      <h3>Personagens</h3>
+                      <Link href="/personagens">Ver seção completa ↗</Link>
+                    </div>
+                    <div className="library-result-grid">
+                      {characters.map((character, index) => (
+                        <article className={`character-card ${["violet", "blue", "amber"][index % 3]}`} key={character.id}>
+                          <Link className="catalog-card-link" href={`/personagens/${character.id}`}>
+                            <div className="character-art"><span>{character.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>CHARACTER PROFILE</small></div>
+                            <div className="character-card-body">
+                              <span className="card-overline">{character.role || "Personagem"}</span>
+                              <h3>{character.name}</h3>
+                              <p>{character.description}</p>
+                              {character.universes.length > 0 && <div className="tag-row">{character.universes.map((universe) => <span className="tag" key={universe.id}>{universe.name}</span>)}</div>}
+                            </div>
+                            <div className="card-foot"><span>CRIADO POR {character.owner.name.toUpperCase()}</span><span>↗</span></div>
+                          </Link>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {universes.length > 0 && (
+                  <section className="library-result-section">
+                    <div className="library-subheading">
+                      <h3>Universos</h3>
+                      <Link href="/universos">Ver seção completa ↗</Link>
+                    </div>
+                    <div className="library-result-grid">
+                      {universes.map((universe, index) => (
+                        <article className={`universe-card ${["amber", "blue", "violet"][index % 3]}`} key={universe.id}>
+                          <Link className="catalog-card-link" href={`/universos/${universe.id}`}>
+                            <div className="universe-art"><div className="universe-orbit" /><span>{universe.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>WORLD ARCHIVE</small></div>
+                            <div className="universe-card-body">
+                              <span className="card-overline">{universe.genre || "Universo ficcional"}</span>
+                              <h3>{universe.name}</h3>
+                              <p>{universe.description}</p>
+                              {universe.characters.length > 0 && <div className="tag-row">{universe.characters.map((character) => <span className="tag" key={character.id}>{character.name}</span>)}</div>}
+                            </div>
+                            <div className="card-foot"><span>CRIADO POR {universe.owner.name.toUpperCase()}</span><span>↗</span></div>
+                          </Link>
+                        </article>
+                      ))}
+                    </div>
+                  </section>
+                )}
+              </>
+            ) : (
+              <div className="data-state">
+                <strong>{query ? "Nenhuma criação pública encontrada." : "Ainda não há criações públicas."}</strong>
+                <p>
+                  {query
+                    ? "Tente buscar por outro termo ou remova os filtros."
+                    : "Quando alguém publicar um personagem ou universo, ele aparecerá aqui. Conteúdos privados e não listados permanecem fora da Biblioteca."}
+                </p>
+                {query && <Link className="button button-outline" href="/biblioteca">Limpar busca</Link>}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+
+      <section className="content-width library-coming-soon">
+        <span>✧</span>
+        <div>
+          <strong>Histórias e aventuras</strong>
+          <p>A publicação de histórias ainda está em desenvolvimento. Quando essa área estiver pronta, as narrativas publicadas também aparecerão na Biblioteca.</p>
         </div>
-        <div className="library-note"><span>✦</span><p>O catálogo público será conectado ao banco de dados quando o sistema de contas, permissões e publicação estiver pronto.</p></div>
+        <span className="library-coming-label">EM DESENVOLVIMENTO</span>
       </section>
     </main>
   );
