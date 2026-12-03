@@ -6,13 +6,18 @@ export const metadata: Metadata = { title: "Biblioteca" };
 export const dynamic = "force-dynamic";
 
 type Props = {
-  searchParams: Promise<{ q?: string; tipo?: string }>;
+  searchParams: Promise<{ q?: string; tipo?: string; pagina?: string }>;
 };
+
+const PAGE_SIZE = 8;
 
 export default async function LibraryPage({ searchParams }: Props) {
   const params = await searchParams;
   const query = (params.q ?? "").trim().slice(0, 100);
   const type = params.tipo === "personagens" || params.tipo === "universos" ? params.tipo : "todos";
+  const requestedPage = Number.parseInt(params.pagina ?? "1", 10);
+  const page = Number.isFinite(requestedPage) ? Math.max(1, requestedPage) : 1;
+  const skip = (page - 1) * PAGE_SIZE;
   const hasDatabase = Boolean(process.env.DATABASE_URL);
 
   const characterWhere = {
@@ -52,7 +57,8 @@ export default async function LibraryPage({ searchParams }: Props) {
       },
     },
     orderBy: { updatedAt: "desc" },
-    take: 8,
+    skip,
+    take: PAGE_SIZE,
   });
 
   const findUniverses = () => prisma.universe.findMany({
@@ -66,7 +72,8 @@ export default async function LibraryPage({ searchParams }: Props) {
       },
     },
     orderBy: { updatedAt: "desc" },
-    take: 8,
+    skip,
+    take: PAGE_SIZE,
   });
 
   type PublicCharacter = Awaited<ReturnType<typeof findCharacters>>[number];
@@ -74,6 +81,8 @@ export default async function LibraryPage({ searchParams }: Props) {
 
   let characterCount = 0;
   let universeCount = 0;
+  let characterMatchCount = 0;
+  let universeMatchCount = 0;
   let characters: PublicCharacter[] = [];
   let universes: PublicUniverse[] = [];
 
@@ -81,16 +90,32 @@ export default async function LibraryPage({ searchParams }: Props) {
     const results = await Promise.all([
       prisma.character.count({ where: { visibility: "PUBLIC" } }),
       prisma.universe.count({ where: { visibility: "PUBLIC" } }),
+      prisma.character.count({ where: characterWhere }),
+      prisma.universe.count({ where: universeWhere }),
       type === "universos" ? Promise.resolve([] as PublicCharacter[]) : findCharacters(),
       type === "personagens" ? Promise.resolve([] as PublicUniverse[]) : findUniverses(),
     ]);
     characterCount = results[0];
     universeCount = results[1];
-    characters = results[2];
-    universes = results[3];
+    characterMatchCount = results[2];
+    universeMatchCount = results[3];
+    characters = results[4];
+    universes = results[5];
   }
 
   const hasResults = characters.length > 0 || universes.length > 0;
+  const hasPreviousPage = page > 1;
+  const hasNextPage =
+    (type !== "universos" && characterMatchCount > page * PAGE_SIZE) ||
+    (type !== "personagens" && universeMatchCount > page * PAGE_SIZE);
+
+  function pageHref(targetPage: number) {
+    const search = new URLSearchParams();
+    if (query) search.set("q", query);
+    if (type !== "todos") search.set("tipo", type);
+    search.set("pagina", String(targetPage));
+    return `/biblioteca?${search.toString()}`;
+  }
 
   return (
     <main className="inner-page library-page">
@@ -142,7 +167,7 @@ export default async function LibraryPage({ searchParams }: Props) {
                 <span className="section-kicker">CONTEÚDO DA COMUNIDADE</span>
                 <h2>{query ? `Resultados para “${query}”` : "Criações compartilhadas"}</h2>
               </div>
-              <span className="demo-tag">SOMENTE PÚBLICOS</span>
+              <span className="demo-tag">{type === "personagens" ? characterMatchCount : type === "universos" ? universeMatchCount : characterMatchCount + universeMatchCount} RESULTADOS</span>
             </div>
 
             {hasResults ? (
@@ -157,7 +182,7 @@ export default async function LibraryPage({ searchParams }: Props) {
                       {characters.map((character, index) => (
                         <article className={`character-card ${["violet", "blue", "amber"][index % 3]}`} key={character.id}>
                           <Link className="catalog-card-link" href={`/personagens/${character.id}`}>
-                            <div className="character-art"><span>{character.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>CHARACTER PROFILE</small></div>
+                            <div className="character-art"><span>{character.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>CHARACTER PROFILE</small></div>
                             <div className="character-card-body">
                               <span className="card-overline">{character.role || "Personagem"}</span>
                               <h3>{character.name}</h3>
@@ -182,7 +207,7 @@ export default async function LibraryPage({ searchParams }: Props) {
                       {universes.map((universe, index) => (
                         <article className={`universe-card ${["amber", "blue", "violet"][index % 3]}`} key={universe.id}>
                           <Link className="catalog-card-link" href={`/universos/${universe.id}`}>
-                            <div className="universe-art"><div className="universe-orbit" /><span>{universe.name.trim().split(/\\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>WORLD ARCHIVE</small></div>
+                            <div className="universe-art"><div className="universe-orbit" /><span>{universe.name.trim().split(/\s+/).slice(0, 2).map((part) => part[0]?.toUpperCase()).join("")}</span><small>WORLD ARCHIVE</small></div>
                             <div className="universe-card-body">
                               <span className="card-overline">{universe.genre || "Universo ficcional"}</span>
                               <h3>{universe.name}</h3>
@@ -207,6 +232,13 @@ export default async function LibraryPage({ searchParams }: Props) {
                 </p>
                 {query && <Link className="button button-outline" href="/biblioteca">Limpar busca</Link>}
               </div>
+            )}
+            {(hasPreviousPage || hasNextPage) && (
+              <nav className="library-pagination" aria-label="Paginação do catálogo">
+                {hasPreviousPage ? <Link className="button button-outline button-small" href={pageHref(page - 1)}>← Anterior</Link> : <span />}
+                <span>Página {page}</span>
+                {hasNextPage ? <Link className="button button-outline button-small" href={pageHref(page + 1)}>Próxima →</Link> : <span />}
+              </nav>
             )}
           </>
         )}
