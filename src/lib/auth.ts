@@ -60,7 +60,7 @@ export async function getCurrentUser() {
 
     return await prisma.user.findUnique({
       where: { id: payload.sub },
-      select: { id: true, name: true, email: true },
+      select: { id: true, name: true, email: true, role: true },
     });
   } catch {
     return null;
@@ -73,17 +73,8 @@ export async function requireUser() {
   return user;
 }
 
-/**
- * The administrator account is configured only through the private
- * ADMIN_EMAIL environment variable. It is never exposed to the browser.
- */
-export function isAdminEmail(email: string) {
-  const configuredEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  return Boolean(configuredEmail && email.trim().toLowerCase() === configuredEmail);
-}
-
 export async function requireAdmin() {
   const user = await requireUser();
-  if (!isAdminEmail(user.email)) notFound();
+  if (user.role !== "ADMIN") notFound();
   return user;
 }
