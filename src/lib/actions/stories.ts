@@ -14,7 +14,7 @@ const storySchema = z.object({
   category: z.string().trim().max(100).nullable(),
   summary: z.string().trim().max(3000).nullable(),
   content: z.string().trim().min(10, "Escreva pelo menos um pequeno trecho da história.").max(50000),
-  externalUrl: z.string().url("Informe um link válido.").max(2000).nullable(),
+  externalUrl: z.string().url("Informe um link válido.").max(2000).refine((value) => value.startsWith("https://") || value.startsWith("http://"), "Use um link iniciado em http:// ou https://.").nullable(),
   visibility: z.enum(["PRIVATE", "UNLISTED", "PUBLIC"]),
 });
 
