@@ -23,7 +23,7 @@ export function SiteHeader({ isAuthenticated, isAdmin }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const accountHref = isAuthenticated ? "/painel" : "/entrar";
-  const accountLabel = isAuthenticated ? "Meu arquivo" : "Entrar";
+  const accountLabel = isAuthenticated ? "Minha conta" : "Entrar";
 
   return (
     <header className="site-header">
