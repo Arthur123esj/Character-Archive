@@ -14,9 +14,15 @@ const links = [
   { href: "/biblioteca", label: "Biblioteca", symbol: "▱" },
 ];
 
-export function SiteHeader() {
+type SiteHeaderProps = {
+  isAuthenticated: boolean;
+};
+
+export function SiteHeader({ isAuthenticated }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
+  const accountHref = isAuthenticated ? "/painel" : "/entrar";
+  const accountLabel = isAuthenticated ? "Meu arquivo" : "Entrar";
 
   return (
     <header className="site-header">
@@ -58,7 +64,9 @@ export function SiteHeader() {
 
         <div className="header-actions">
           <Link className="header-search" href="/biblioteca" aria-label="Buscar na biblioteca">⌕</Link>
-          <Link className="button button-small button-outline" href="/painel"><span className="login-symbol">♙</span> Meu arquivo</Link>
+          <Link className="button button-small button-outline" href={accountHref}>
+            <span className="login-symbol" aria-hidden="true">♙</span> {accountLabel}
+          </Link>
         </div>
       </div>
     </header>
