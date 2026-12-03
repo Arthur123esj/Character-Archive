@@ -41,42 +41,54 @@ export default async function LibraryPage({ searchParams }: Props) {
       : {}),
   };
 
-  const [characterCount, universeCount, characters, universes] = hasDatabase
-    ? await Promise.all([
-        prisma.character.count({ where: { visibility: "PUBLIC" } }),
-        prisma.universe.count({ where: { visibility: "PUBLIC" } }),
-        type === "universos"
-          ? Promise.resolve([])
-          : prisma.character.findMany({
-              where: characterWhere,
-              include: {
-                owner: { select: { name: true } },
-                universes: {
-                  where: { visibility: "PUBLIC" },
-                  select: { id: true, name: true },
-                  take: 2,
-                },
-              },
-              orderBy: { updatedAt: "desc" },
-              take: 8,
-            }),
-        type === "personagens"
-          ? Promise.resolve([])
-          : prisma.universe.findMany({
-              where: universeWhere,
-              include: {
-                owner: { select: { name: true } },
-                characters: {
-                  where: { visibility: "PUBLIC" },
-                  select: { id: true, name: true },
-                  take: 3,
-                },
-              },
-              orderBy: { updatedAt: "desc" },
-              take: 8,
-            }),
-      ])
-    : [0, 0, [], []];
+  const findCharacters = () => prisma.character.findMany({
+    where: characterWhere,
+    include: {
+      owner: { select: { name: true } },
+      universes: {
+        where: { visibility: "PUBLIC" },
+        select: { id: true, name: true },
+        take: 2,
+      },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 8,
+  });
+
+  const findUniverses = () => prisma.universe.findMany({
+    where: universeWhere,
+    include: {
+      owner: { select: { name: true } },
+      characters: {
+        where: { visibility: "PUBLIC" },
+        select: { id: true, name: true },
+        take: 3,
+      },
+    },
+    orderBy: { updatedAt: "desc" },
+    take: 8,
+  });
+
+  type PublicCharacter = Awaited<ReturnType<typeof findCharacters>>[number];
+  type PublicUniverse = Awaited<ReturnType<typeof findUniverses>>[number];
+
+  let characterCount = 0;
+  let universeCount = 0;
+  let characters: PublicCharacter[] = [];
+  let universes: PublicUniverse[] = [];
+
+  if (hasDatabase) {
+    const results = await Promise.all([
+      prisma.character.count({ where: { visibility: "PUBLIC" } }),
+      prisma.universe.count({ where: { visibility: "PUBLIC" } }),
+      type === "universos" ? Promise.resolve([] as PublicCharacter[]) : findCharacters(),
+      type === "personagens" ? Promise.resolve([] as PublicUniverse[]) : findUniverses(),
+    ]);
+    characterCount = results[0];
+    universeCount = results[1];
+    characters = results[2];
+    universes = results[3];
+  }
 
   const hasResults = characters.length > 0 || universes.length > 0;
 
