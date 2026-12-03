@@ -158,7 +158,7 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
 
         <div className="studio-selection-list">
           {!databaseReady ? (
-            <div className="data-state studio-empty"><strong>O banco de dados não está conectado.</strong><p>Configure DATABASE_URL para carregar as criações públicas.</p></div>
+            <div className="data-state studio-empty"><strong>O banco de dados não está conectado.</strong><p>Configure DATABASE_URL para carregar suas criações e o catálogo público da comunidade.</p></div>
           ) : items.length === 0 ? (
             <div className="data-state studio-empty"><strong>Nenhuma criação disponível para seleção.</strong><p>Crie seus primeiros personagens e universos ou explore os conteúdos públicos da comunidade. Itens privados de outras pessoas não aparecem no Estúdio.</p></div>
           ) : filteredItems.length === 0 ? (
