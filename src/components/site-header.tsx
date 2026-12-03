@@ -16,9 +16,10 @@ const links = [
 
 type SiteHeaderProps = {
   isAuthenticated: boolean;
+  isAdmin: boolean;
 };
 
-export function SiteHeader({ isAuthenticated }: SiteHeaderProps) {
+export function SiteHeader({ isAuthenticated, isAdmin }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const accountHref = isAuthenticated ? "/painel" : "/entrar";
@@ -64,6 +65,9 @@ export function SiteHeader({ isAuthenticated }: SiteHeaderProps) {
 
         <div className="header-actions">
           <Link className="header-search" href="/biblioteca" aria-label="Buscar na biblioteca">⌕</Link>
+          {isAdmin && (
+            <Link className="button button-small button-outline admin-header-button" href="/admin">Administração</Link>
+          )}
           <Link className="button button-small button-outline" href={accountHref}>
             <span className="login-symbol" aria-hidden="true">♙</span> {accountLabel}
           </Link>
