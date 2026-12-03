@@ -160,7 +160,7 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
           {!databaseReady ? (
             <div className="data-state studio-empty"><strong>O banco de dados não está conectado.</strong><p>Configure DATABASE_URL para carregar as criações públicas.</p></div>
           ) : items.length === 0 ? (
-            <div className="data-state studio-empty"><strong>Nenhuma criação pública disponível.</strong><p>Quando um personagem ou universo for publicado como público, ele poderá ser selecionado aqui. Conteúdos privados e não listados não aparecem no Estúdio.</p></div>
+            <div className="data-state studio-empty"><strong>Nenhuma criação disponível para seleção.</strong><p>Crie seus primeiros personagens e universos ou explore os conteúdos públicos da comunidade. Itens privados de outras pessoas não aparecem no Estúdio.</p></div>
           ) : filteredItems.length === 0 ? (
             <div className="data-state studio-empty"><strong>Nenhum resultado encontrado.</strong><p>Altere os termos da pesquisa ou escolha outro filtro.</p></div>
           ) : (
@@ -193,7 +193,7 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
           <button type="button" onClick={clearSelection} disabled={selectedItems.length === 0}>Limpar seleção</button>
         </div>
 
-        <div className="permission-note"><span>ⓘ</span><p>O Estúdio só disponibiliza conteúdos públicos. Os nomes dos criadores são incluídos no contexto para preservar os créditos de autoria.</p></div>
+        <div className="permission-note"><span>ⓘ</span><p>Suas próprias criações podem ser selecionadas mesmo quando privadas. De outras pessoas, somente conteúdos públicos aparecem; os créditos dos criadores são incluídos no contexto.</p></div>
       </div>
 
       <div className="studio-preview">
