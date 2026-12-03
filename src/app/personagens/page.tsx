@@ -22,7 +22,12 @@ export default async function CharactersPage() {
           : { visibility: "PUBLIC" },
         include: {
           owner: { select: { name: true } },
-          universes: { select: { id: true, name: true } },
+          universes: {
+            where: user
+              ? { OR: [{ visibility: "PUBLIC" }, { ownerId: user.id }] }
+              : { visibility: "PUBLIC" },
+            select: { id: true, name: true },
+          },
         },
         orderBy: { updatedAt: "desc" },
       })
