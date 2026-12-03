@@ -166,11 +166,18 @@ export function StudioWorkspace({ items, databaseReady }: StudioWorkspaceProps) 
           {query && <button type="button" onClick={() => setQuery("")} aria-label="Limpar pesquisa">×</button>}
         </label>
 
-        <div className="studio-filter" role="group" aria-label="Filtrar por tipo">
-          <button type="button" className={filter === "ALL" ? "active" : ""} aria-pressed={filter === "ALL"} onClick={() => setFilter("ALL")}>Todos</button>
-          <button type="button" className={filter === "CHARACTER" ? "active" : ""} aria-pressed={filter === "CHARACTER"} onClick={() => setFilter("CHARACTER")}>Personagens</button>
-          <button type="button" className={filter === "UNIVERSE" ? "active" : ""} aria-pressed={filter === "UNIVERSE"} onClick={() => setFilter("UNIVERSE")}>Universos</button>
-        </div>
+        <label className="studio-filter-select">
+          <span>Filtrar por tipo</span>
+          <select
+            value={filter}
+            onChange={(event) => setFilter(event.currentTarget.value as Filter)}
+            aria-label="Filtrar por tipo de criação"
+          >
+            <option value="ALL">Todos</option>
+            <option value="CHARACTER">Somente personagens</option>
+            <option value="UNIVERSE">Somente universos</option>
+          </select>
+        </label>
 
         <div className="studio-selection-list">
           {!databaseReady ? (
