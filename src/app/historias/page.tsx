@@ -1,34 +1,67 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { getCurrentUser } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = { title: "Histórias" };
+export const dynamic = "force-dynamic";
 
-const stories = [
-  { number: "01", title: "A cidade que esqueceu o próprio nome", category: "Conto • Fantasia", summary: "Uma cartógrafa encontra uma cidade que desapareceu de todos os mapas, menos do seu caderno.", kind: "Texto de exemplo" },
-  { number: "02", title: "Sinal na última órbita", category: "Aventura • Ficção científica", summary: "Uma tripulação recebe uma transmissão que parece vir de uma estrela que deixou de existir.", kind: "Conceito de aventura" },
-  { number: "03", title: "O arquivo das marés", category: "Crônica • Mistério", summary: "Registros encontrados em uma biblioteca costeira revelam uma disputa escondida há gerações.", kind: "Crônica de exemplo" },
-];
+const visibilityLabel: Record<string, string> = {
+  PRIVATE: "Privada",
+  UNLISTED: "Não listada",
+  PUBLIC: "Pública",
+};
 
-export default function StoriesPage() {
+export default async function StoriesPage() {
+  const user = await getCurrentUser();
+  const hasDatabase = Boolean(process.env.DATABASE_URL);
+  const stories = hasDatabase
+    ? await prisma.story.findMany({
+        where: user
+          ? { OR: [{ ownerId: user.id }, { visibility: "PUBLIC" }] }
+          : { visibility: "PUBLIC" },
+        include: { owner: { select: { name: true } } },
+        orderBy: { updatedAt: "desc" },
+      })
+    : [];
+
   return (
     <main className="inner-page">
       <section className="page-hero content-width">
         <span className="section-kicker">03 — BIBLIOTECA DE NARRATIVAS</span>
         <h1>Histórias que <em>conectam.</em></h1>
-        <p>Publique textos originais, organize aventuras por capítulos e compartilhe links de conversas externas relacionadas aos seus personagens e universos.</p>
-        <div className="page-actions"><button className="button button-primary" type="button" disabled title="Criação será habilitada em uma próxima etapa">＋ Nova história <span className="soon-label">EM BREVE</span></button><span className="page-note">Você poderá associar cada história a personagens e universos.</span></div>
+        <p>Publique textos originais, organize suas narrativas e compartilhe links de conversas externas relacionadas aos seus personagens e universos.</p>
+        <div className="page-actions">
+          <Link className="button button-primary" href="/historias/novo">＋ Nova história</Link>
+          <span className="page-note">Você controla a visibilidade e pode apagar suas próprias histórias.</span>
+        </div>
       </section>
       <section className="content-width listing-section">
-        <div className="listing-heading"><div><span className="section-kicker">LEITURA EM DESTAQUE</span><h2>Do arquivo de histórias</h2></div><span className="demo-tag">DADOS DE DEMONSTRAÇÃO</span></div>
-        <div className="story-list">
-          {stories.map((story) => (
-            <article className="story-row" key={story.number}>
-              <span className="story-number">{story.number}</span>
-              <div className="story-row-main"><span className="card-overline">{story.category}</span><h3>{story.title}</h3><p>{story.summary}</p><span className="story-kind">{story.kind}</span></div>
-              <span className="story-arrow">↗</span>
-            </article>
-          ))}
+        <div className="listing-heading">
+          <div><span className="section-kicker">ARQUIVO DE HISTÓRIAS</span><h2>{user ? "Suas histórias e narrativas públicas" : "Histórias públicas"}</h2></div>
+          <span className="demo-tag">{stories.length} {stories.length === 1 ? "HISTÓRIA" : "HISTÓRIAS"}</span>
         </div>
-        <div className="external-note"><span className="external-icon">↗</span><div><strong>Conversas compartilhadas</strong><p>Também será possível adicionar links de conversas públicas do ChatGPT e de outros serviços, para que leitores possam abrir a aventura na plataforma original.</p></div></div>
+        {!hasDatabase ? (
+          <div className="data-state"><strong>O arquivo ainda não está conectado ao banco de dados.</strong><p>Configure DATABASE_URL para carregar e salvar histórias.</p></div>
+        ) : stories.length === 0 ? (
+          <div className="data-state"><strong>Ainda não há histórias por aqui.</strong><p>Crie sua primeira narrativa ou volte depois para descobrir histórias públicas da comunidade.</p></div>
+        ) : (
+          <div className="story-list">
+            {stories.map((story, index) => (
+              <Link className="story-row story-row-link" href={`/historias/${story.id}`} key={story.id}>
+                <span className="story-number">{String(index + 1).padStart(2, "0")}</span>
+                <div className="story-row-main">
+                  <span className="card-overline">{story.category || "Narrativa"}</span>
+                  <h3>{story.title}</h3>
+                  {story.summary && <p>{story.summary}</p>}
+                  <span className="story-kind">POR {story.owner.name.toUpperCase()} · {visibilityLabel[story.visibility]}</span>
+                </div>
+                <span className="story-arrow">↗</span>
+              </Link>
+            ))}
+          </div>
+        )}
+        <div className="external-note"><span className="external-icon">↗</span><div><strong>Conversas compartilhadas</strong><p>Você pode adicionar um link externo à sua história para abrir uma aventura hospedada no serviço original.</p></div></div>
       </section>
     </main>
   );
