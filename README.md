@@ -17,7 +17,8 @@ O Character Archive é uma plataforma para criar, organizar e compartilhar perso
 - Associação de personagem a um universo criado pelo próprio usuário.
 - Visibilidade privada, pública e não listada.
 - Páginas de detalhes com controle de acesso.
-- Biblioteca pública preparada para apresentar conteúdos publicados.
+- Biblioteca pública conectada ao PostgreSQL, com catálogo de personagens e universos publicados, busca textual, filtro por categoria e paginação.
+- Conteúdos privados e não listados são excluídos do catálogo público.
 
 ## Estúdio de Histórias
 
@@ -98,4 +99,4 @@ O projeto está preparado para PostgreSQL gerenciado, com conexão agrupada para
 
 ## Estado do projeto
 
-Cadastro, autenticação, personagens, universos e a primeira versão de consulta do painel administrativo estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e executar a migração inicial. Recursos avançados como edição completa, colaboração, comentários, moderação, upload de imagens, publicação de histórias e traduções da interface serão desenvolvidos em etapas posteriores.
+Cadastro, autenticação, personagens, universos e a primeira versão de consulta do painel administrativo estão implementados no código. Para funcionar com persistência, é necessário conectar o banco PostgreSQL e executar a migração inicial. Recursos avançados como edição completa, colaboração, comentários, moderação, upload de imagens, publicação de histórias e traduções da interface serão desenvolvidos em etapas posteriores. A Biblioteca já consulta personagens e universos com visibilidade pública; a área de histórias permanece em desenvolvimento porque ainda não existe um modelo de publicação de histórias no banco.
