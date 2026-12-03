@@ -9,7 +9,7 @@ O Character Archive é uma plataforma para criar, organizar e compartilhar perso
 - Cadastro de conta com validação de e-mail e senha.
 - Login e sessão protegida por cookie HTTP-only.
 - Painel pessoal com resumo das criações.
-- Painel administrativo privado para a conta configurada em `ADMIN_EMAIL`, com indicadores e listagens recentes de usuários, personagens e universos.
+- Painel administrativo privado, liberado somente para usuários com a função `ADMIN`, com indicadores e listagens recentes de usuários, personagens e universos.
 - Criação e listagem de personagens.
 - Campos de identidade, aparência, personalidade, habilidades e história.
 - Criação e listagem de universos.
@@ -59,7 +59,7 @@ Requisitos: Node.js 20.19 ou superior e npm.
    - `DATABASE_URL`: conexão PostgreSQL com pool para a aplicação.
    - `DIRECT_URL`: conexão direta para migrações.
    - `AUTH_SECRET`: segredo aleatório com pelo menos 32 caracteres.
-   - `ADMIN_EMAIL`: e-mail exato da conta que terá acesso administrativo. A verificação é feita no servidor; não use o prefixo `NEXT_PUBLIC_`.
+   - A permissão administrativa é armazenada no campo `User.role` do PostgreSQL. Novas contas começam como `USER`.
 
    Para gerar o segredo no PowerShell:
 
@@ -74,13 +74,21 @@ Requisitos: Node.js 20.19 ou superior e npm.
    npm run db:migrate
    ```
 
-6. Inicie o site:
+6. Para promover sua conta já cadastrada a administradora, aplique as migrações e abra o Prisma Studio:
+
+   ```bash
+   npm run db:studio
+   ```
+
+   Na tabela `User`, localize sua conta pelo e-mail e altere somente o campo `role` de `USER` para `ADMIN`. Salve a alteração. Não altere o campo `passwordHash`.
+
+7. Inicie o site:
 
    ```bash
    npm run dev
    ```
 
-7. Acesse http://localhost:3000.
+8. Acesse http://localhost:3000.
 
 ## Banco de dados gerenciado
 
