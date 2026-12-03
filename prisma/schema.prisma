@@ -26,8 +26,10 @@ model User {
   role         UserRole    @default(USER)
   createdAt    DateTime    @default(now())
   updatedAt    DateTime    @updatedAt
-  characters   Character[]
-  universes    Universe[]
+  characters     Character[]
+  universes      Universe[]
+  stories        Story[]
+  moderationLogs AdminModerationLog[]
 }
 
 model Character {
@@ -74,4 +76,39 @@ model Universe {
   @@index([ownerId])
   @@index([visibility])
   @@index([name])
+}
+
+
+model Story {
+  id          String     @id @default(cuid())
+  ownerId     String
+  title       String
+  category    String?
+  summary     String?    @db.Text
+  content     String     @db.Text
+  externalUrl String?
+  visibility  Visibility @default(PRIVATE)
+  owner       User       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([ownerId])
+  @@index([visibility])
+  @@index([title])
+}
+
+model AdminModerationLog {
+  id         String   @id @default(cuid())
+  adminId    String?
+  adminEmail String
+  targetType String
+  targetId   String
+  targetName String
+  ownerEmail String
+  reason     String?
+  createdAt  DateTime @default(now())
+  admin      User?    @relation(fields: [adminId], references: [id], onDelete: SetNull)
+
+  @@index([createdAt])
+  @@index([targetType, targetId])
 }
